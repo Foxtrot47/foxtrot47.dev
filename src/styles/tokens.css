@@ -1,0 +1,40 @@
+:root {
+  color-scheme: dark;
+
+  --color-background: #11100f;
+  --color-surface: #191715;
+  --color-surface-raised: #211e1b;
+  --color-text: #e8e1da;
+  --color-text-muted: #aaa097;
+  --color-border: #332d28;
+  --color-border-strong: #4a4038;
+  --color-accent: #d9824b;
+  --color-accent-hover: #eba06f;
+  --color-accent-subtle: #342218;
+
+  --font-sans: 'Source Sans 3 Variable', 'Segoe UI', sans-serif;
+  --font-mono: 'Cascadia Code', 'SFMono-Regular', Consolas, monospace;
+
+  --step--1: clamp(0.84rem, 0.82rem + 0.1vw, 0.92rem);
+  --step-0: clamp(1rem, 0.96rem + 0.18vw, 1.12rem);
+  --step-1: clamp(1.25rem, 1.14rem + 0.5vw, 1.58rem);
+  --step-2: clamp(1.58rem, 1.36rem + 1vw, 2.2rem);
+  --step-3: clamp(2rem, 1.56rem + 2vw, 3.25rem);
+  --step-4: clamp(2.65rem, 1.8rem + 3.7vw, 5rem);
+
+  --space-1: 0.35rem;
+  --space-2: 0.65rem;
+  --space-3: 1rem;
+  --space-4: 1.5rem;
+  --space-5: 2.25rem;
+  --space-6: 3.5rem;
+  --space-7: 5.5rem;
+  --space-8: 8rem;
+
+  --radius-small: 0.35rem;
+  --radius-medium: 0.7rem;
+  --page-gutter: clamp(1rem, 4vw, 4rem);
+  --content-width: 120rem;
+  --reading-width: 43rem;
+  --transition: 160ms ease;
+}

@@ -1,0 +1,150 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCard from '../components/ProjectCard.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Foxtrot47 — Software developer"
+  description="Joyal Jose, also known as Foxtrot47"
+>
+  <section class="hero container">
+    <div class="hero__copy">
+      <h1>Hi, I’m Joyal Jose, <span>also known as Foxtrot47.</span></h1>
+      <p class="lede">
+        I work mostly on backend with .NET and web. 
+        In my own time, I tinker with graphics and operating systems
+      </p>
+      <div class="actions">
+        <a class="button" href="/projects/">View projects <span aria-hidden="true">→</span></a>
+        <a class="text-link" href="mailto:sergeant.foxtrot47@gmail.com">
+          Send an email <span class="arrow" aria-hidden="true">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section container">
+    <SectionHeading
+      eyebrow="Selected work"
+      title="A few things I’ve worked on"
+      description="Personal projects that taught me something new, sent me down a rabbit hole, or simply seemed worth trying."
+      linkHref="/projects/"
+      linkLabel="All projects"
+    />
+
+    <div class="project-grid">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="section container split-section">
+    <div>
+      <p class="eyebrow">Journal</p>
+      <h2>A few notes from time to time</h2>
+    </div>
+    <div class="flow reading-width">
+      <p class="lede-small">
+        Occasional notes about things I’m learning, building, watching, and thinking about.
+      </p>
+      <a class="text-link" href="/journal/">Read the journal <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+  </section>
+
+  <section class="section container split-section">
+    <div>
+      <p class="eyebrow">Away from code</p>
+      <h2>Fast cars and strange worlds</h2>
+    </div>
+    <div class="interests">
+      <article>
+        <p class="mono">01 / Motorsport</p>
+        <p>I follow Formula 1, WEC, and WRC with more timing screens open than I need.</p>
+      </article>
+      <article>
+        <p class="mono">02 / Games</p>
+        <p>Mostly racing games and soulslikes: very different ways to spend an evening retrying the same corner.</p>
+      </article>
+      <article>
+        <p class="mono">03 / Film</p>
+        <p>Science fiction, especially the kind that takes its machines and worlds seriously.</p>
+      </article>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    display: block;
+    min-height: min(43rem, calc(100vh - 5rem));
+    padding-block: var(--space-8) var(--space-7);
+  }
+
+  .hero__copy {
+    display: grid;
+    max-width: 62rem;
+    gap: var(--space-5);
+  }
+
+  .hero h1 span {
+    display: block;
+    color: var(--color-text-muted);
+    font-weight: 430;
+  }
+
+  .split-section {
+    display: grid;
+    grid-template-columns: minmax(18rem, 30rem) minmax(0, 1fr);
+    gap: clamp(var(--space-6), 8vw, 10rem);
+  }
+
+  .lede-small {
+    color: var(--color-text-muted);
+    font-size: var(--step-1);
+    line-height: 1.55;
+  }
+
+  .interests {
+    display: grid;
+    gap: 0;
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .interests article {
+    display: grid;
+    grid-template-columns: minmax(8rem, 14rem) minmax(0, 1fr);
+    gap: clamp(var(--space-4), 4vw, 5rem);
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .interests p {
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+
+  .interests .mono {
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 48rem) {
+    .hero,
+    .split-section {
+      grid-template-columns: 1fr;
+    }
+
+    .hero {
+      min-height: auto;
+    }
+  }
+
+  @media (max-width: 34rem) {
+    .interests article {
+      grid-template-columns: 1fr;
+      gap: var(--space-2);
+    }
+  }
+</style>

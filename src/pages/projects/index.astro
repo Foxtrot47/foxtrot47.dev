@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import ProjectCard from '../../components/ProjectCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout
+  title="Projects — Foxtrot47"
+  description="Selected personal projects by Foxtrot47, including FoxEngine, Crimson, and Navigator."
+>
+  <div class="page-shell container">
+    <header class="page-header reading-width">
+      <div>
+        <p class="eyebrow">Projects</p>
+        <h1>A few things I’ve worked on</h1>
+      </div>
+      <p class="lede">
+        This is not a complete archive—just a handful of projects that taught me something,
+        sent me down a rabbit hole, or were fun to figure out.
+      </p>
+    </header>
+
+    <div class="project-grid">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </div>
+</BaseLayout>

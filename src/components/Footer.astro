@@ -1,0 +1,64 @@
+<footer class="site-footer">
+  <div class="site-footer__inner container">
+    <div>
+      <p class="site-footer__title">Foxtrot47</p>
+      <p class="site-footer__note">Sofware developer based in Kochi, India.</p>
+    </div>
+
+    <ul class="footer-links">
+      <li><a href="mailto:sergeant.foxtrot47@gmail.com">Email</a></li>
+      <li><a href="https://github.com/Foxtrot47" rel="me">GitHub <span aria-hidden="true">↗</span></a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .site-footer__inner {
+    display: flex;
+    min-height: 8rem;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-5);
+    padding-block: var(--space-4);
+  }
+
+  .site-footer__title,
+  .site-footer__note {
+    margin: 0;
+  }
+
+  .site-footer__title {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .site-footer__note {
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+  }
+
+  .footer-links {
+    display: flex;
+    gap: var(--space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-links a {
+    color: var(--color-text-muted);
+    font-size: var(--step--1);
+  }
+
+  @media (max-width: 36rem) {
+    .site-footer__inner {
+      align-items: flex-start;
+      flex-direction: column;
+      justify-content: center;
+    }
+  }
+</style>

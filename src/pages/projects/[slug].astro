@@ -1,0 +1,93 @@
+---
+import { getCollection, render, type CollectionEntry } from 'astro:content';
+import ProjectPlaceholder from '../../components/ProjectPlaceholder.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const projects = await getCollection('projects');
+
+  return projects.map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }));
+}
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+const { Content } = await render(project);
+---
+
+<BaseLayout
+  title={`${project.data.title} — Foxtrot47`}
+  description={project.data.summary}
+  type="article"
+>
+  <article class="page-shell container">
+    <header class="project-header">
+      <div class="project-header__copy">
+        <a class="back-link mono" href="/projects/">← All projects</a>
+        <p class="eyebrow">Project</p>
+        <h1>{project.data.title}</h1>
+        <p class="lede">{project.data.summary}</p>
+
+        <ul class="tag-list" aria-label={`${project.data.title} technologies`}>
+          {project.data.technologies.map((technology) => <li class="tag">{technology}</li>)}
+        </ul>
+
+        <a class="button" href={project.data.repository}>
+          View repository <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+
+      <ProjectPlaceholder title={project.data.title} label={project.data.placeholderLabel} />
+    </header>
+
+    <div class="project-content prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .project-header {
+    display: grid;
+    grid-template-columns: minmax(18rem, 38rem) minmax(20rem, 1fr);
+    gap: clamp(var(--space-6), 7vw, 9rem);
+    align-items: center;
+    margin-bottom: var(--space-7);
+  }
+
+  .project-header__copy {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .project-header__copy .eyebrow {
+    margin: var(--space-3) 0 0;
+  }
+
+  .back-link {
+    width: fit-content;
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .project-content {
+    padding-top: var(--space-6);
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  @media (max-width: 48rem) {
+    .project-header {
+      grid-template-columns: 1fr;
+      align-items: start;
+    }
+
+    .project-header :global(.project-placeholder) {
+      order: -1;
+    }
+  }
+</style>

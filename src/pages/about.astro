@@ -1,0 +1,134 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="About — Foxtrot47"
+  description="About Foxtrot47, a software developer based in Kochi with experience in .NET, React, Angular, C++, and graphics programming."
+>
+  <div class="page-shell container">
+    <header class="page-header reading-width">
+      <div>
+        <p class="eyebrow">About</p>
+        <h1>A little context</h1>
+      </div>
+      <p class="lede">
+        I’m Foxtrot47, a software developer from Kochi, India.
+      </p>
+    </header>
+
+    <div class="about-layout">
+      <div class="prose">
+        <p>
+          I’ve been working professionally for around four years, across two companies. Most of that
+          time has been spent on backend applications with .NET, with some React and Angular on the
+          frontend.
+        </p>
+
+        <p>
+          When I’m not doing that, I usually end up somewhere between graphics programming and engine
+          code. FoxEngine is where I work through most of those ideas.
+        </p>
+
+        <h2>Away from development</h2>
+
+        <p>
+          I follow a lot of motorsports, mostly Formula 1, the World Endurance Championship, and WRC.
+          Games usually mean racing or soulslikes, and films usually mean science fiction.
+        </p>
+
+        <h2>Contact</h2>
+
+        <p>
+          If you want to get in touch, <a href="mailto:sergeant.foxtrot47@gmail.com">email</a> is
+          easiest. You can also find my code on&nbsp;
+          <a href="https://github.com/Foxtrot47" rel="me">GitHub</a>.
+        </p>
+      </div>
+
+      <aside class="about-sidebar" aria-label="Profile and technology experience">
+
+        <div class="experience">
+          <div>
+            <p class="mono">Tech</p>
+            <p>C#, .NET, SQL</p>
+          </div>
+          <div>
+            <p class="mono">Web experience</p>
+            <p>React, Angular, TypeScript</p>
+          </div>
+          <div>
+            <p class="mono">Personal work</p>
+            <p>C++, DirectX 11, HLSL, WinUI</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  .about-layout {
+    display: grid;
+    grid-template-columns: minmax(0, var(--reading-width)) minmax(15rem, 28rem);
+    gap: clamp(var(--space-6), 8vw, 10rem);
+    align-items: start;
+    justify-content: space-between;
+  }
+
+  .about-sidebar {
+    display: grid;
+    gap: var(--space-6);
+  }
+
+  .profile-facts {
+    display: grid;
+    margin: 0;
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .profile-facts div {
+    display: grid;
+    grid-template-columns: 5rem 1fr;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .profile-facts dt {
+    color: var(--color-text-muted);
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    text-transform: uppercase;
+  }
+
+  .profile-facts dd {
+    margin: 0;
+    font-size: var(--step--1);
+  }
+
+  .experience {
+    display: grid;
+    border-top: 1px solid var(--color-border-strong);
+  }
+
+  .experience div {
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .experience p {
+    margin: 0;
+  }
+
+  .experience .mono {
+    margin-bottom: var(--space-1);
+    color: var(--color-accent);
+  }
+
+  @media (max-width: 52rem) {
+    .about-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

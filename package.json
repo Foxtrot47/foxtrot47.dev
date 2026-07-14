@@ -1,0 +1,29 @@
+{
+  "name": "foxtrot47-dev",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Personal website for Foxtrot47.",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "keywords": [
+    "astro",
+    "personal-website"
+  ],
+  "author": "Foxtrot47",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.3",
+    "@fontsource-variable/source-sans-3": "^5.2.9",
+    "astro": "^7.0.9"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.9",
+    "playwright": "^1.61.1",
+    "typescript": "^6.0.3"
+  }
+}

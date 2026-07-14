@@ -1,0 +1,50 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectPlaceholder from './ProjectPlaceholder.astro';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+---
+
+<article class="project-card">
+  <ProjectPlaceholder title={project.data.title} label={project.data.placeholderLabel} />
+
+  <div class="project-card__body">
+    <h3 class="project-card__title">
+      <a href={`/projects/${project.id}/`}>
+        {project.data.title} <span class="arrow" aria-hidden="true">→</span>
+      </a>
+    </h3>
+
+    <p>{project.data.summary}</p>
+
+    <ul class="tag-list" aria-label={`${project.data.title} technologies`}>
+      {project.data.technologies.map((technology) => <li class="tag">{technology}</li>)}
+    </ul>
+  </div>
+</article>
+
+<style>
+  .project-card {
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .project-card__body {
+    display: grid;
+    gap: var(--space-3);
+  }
+
+  .project-card__title a {
+    text-decoration: none;
+  }
+
+  .project-card p {
+    max-width: 42rem;
+    margin: 0;
+    color: var(--color-text-muted);
+  }
+</style>
