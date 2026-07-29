@@ -1,6 +1,6 @@
 ---
 import { getCollection, render, type CollectionEntry } from 'astro:content';
-import ProjectPlaceholder from '../../components/ProjectPlaceholder.astro';
+import ProjectMedia from '../../components/ProjectMedia.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 
 export async function getStaticPaths() {
@@ -42,7 +42,7 @@ const { Content } = await render(project);
         </a>
       </div>
 
-      <ProjectPlaceholder title={project.data.title} label={project.data.placeholderLabel} />
+      <ProjectMedia project={project} />
     </header>
 
     <div class="project-content prose">
@@ -86,7 +86,8 @@ const { Content } = await render(project);
       align-items: start;
     }
 
-    .project-header :global(.project-placeholder) {
+    .project-header :global(.project-placeholder),
+    .project-header :global(.project-media) {
       order: -1;
     }
   }

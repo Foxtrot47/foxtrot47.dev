@@ -1,7 +1,7 @@
 ---
 title: Crimson
 summary: A WinUI 3 client I built while exploring what goes into a native Windows application.
-order: 2
+order: 3
 technologies:
   - C#
   - WinUI 3

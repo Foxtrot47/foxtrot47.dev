@@ -1,7 +1,7 @@
 ---
 title: Navigator
 summary: A final-year college project that used Unity and AR to help people find their way around campus.
-order: 3
+order: 4
 technologies:
   - C#
   - Unity

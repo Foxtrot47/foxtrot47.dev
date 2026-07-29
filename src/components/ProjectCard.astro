@@ -1,6 +1,6 @@
 ---
 import type { CollectionEntry } from 'astro:content';
-import ProjectPlaceholder from './ProjectPlaceholder.astro';
+import ProjectMedia from './ProjectMedia.astro';
 
 interface Props {
   project: CollectionEntry<'projects'>;
@@ -10,7 +10,7 @@ const { project } = Astro.props;
 ---
 
 <article class="project-card">
-  <ProjectPlaceholder title={project.data.title} label={project.data.placeholderLabel} />
+  <ProjectMedia project={project} />
 
   <div class="project-card__body">
     <h3 class="project-card__title">

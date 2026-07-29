@@ -11,17 +11,10 @@ const projects = defineCollection({
     technologies: z.array(z.string()),
     repository: z.url(),
     featured: z.boolean().default(false),
-    placeholderLabel: z.string(),
+    image: z.string().optional(),
+    imageAlt: z.string().optional(),
+    placeholderLabel: z.string().optional(),
   }),
 });
 
-const journal = defineCollection({
-  loader: glob({ base: './src/content/journal', pattern: '**/*.{md,mdx}' }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string(),
-    published: z.coerce.date(),
-  }),
-});
-
-export const collections = { projects, journal };
+export const collections = { projects };
